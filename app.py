@@ -29,7 +29,15 @@ def init():
  c.commit();c.close()
 def audit(c,actor,action,detail):c.execute("INSERT INTO audit(actor,action,detail,created) VALUES(?,?,?,?)",(actor,action,detail,time.time()))
 def notify(c,uid,title,body):c.execute("INSERT INTO notes(user_id,title,body,created) VALUES(?,?,?,?)",(uid,title,body,time.time()))
+DEMO_RECIPIENTS={"demo@patchradar.app","admin@patchradar.app"}
+RESERVED_DOMAINS={"example.com","example.net","example.org","patchradar.app"}
+def is_demo_recipient(to):
+ addr=(to or "").strip().lower();domain=addr.rsplit("@",1)[-1] if "@" in addr else ""
+ return addr in DEMO_RECIPIENTS or domain in RESERVED_DOMAINS or domain.endswith((".example",".invalid",".localhost",".test"))
 def email(to,subject,body):
+ # Demo/test accounts have no real mailbox: never send to Brevo (it fails /
+ # harms sender reputation). In-app notifications still record the update.
+ if is_demo_recipient(to):return "skipped (demo account)"
  key=os.environ.get("BREVO_API_KEY");sender=os.environ.get("BREVO_SENDER_EMAIL")
  if not key or not sender:return "logged"
  try:
@@ -55,6 +63,11 @@ class H(BaseHTTPRequestHandler):
   return f"session={t}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000"+("; Secure" if os.environ.get("SECURE_COOKIES") else "")
  def do_GET(self):
   p=urlparse(self.path).path
+  if p in("/api/health","/health"):
+   try:
+    c=db();c.execute("SELECT 1").fetchone();c.close();db_ok=True
+   except Exception:db_ok=False
+   return self.sendj({"ok":db_ok,"status":"ok" if db_ok else "error","app":"PatchRadar","database":"sqlite" if db_ok else "unavailable","email_configured":bool(os.environ.get("BREVO_API_KEY") and os.environ.get("BREVO_SENDER_EMAIL"))},200 if db_ok else 503)
   if p=="/api/me":
    u=self.user();return self.sendj({"user":{k:u[k] for k in ("id","name","email","role")} if u else None})
   if p=="/api/stats":

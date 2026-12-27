@@ -9,7 +9,8 @@ PatchRadar helps IT teams see unpatched, unprotected devices before attackers do
 - Compliance queue sorted by risk, remediation SLA by level (Critical 1 day, High 3, Medium 7, Low 30)
 - Separate sign-up / sign-in / forgot-password, already-registered guard, 30-day session, PBKDF2 password hashing
 - Only IT admin/agent can start/remediate/retire; duplicate open device records blocked
-- Audit trail (admin/agent only), in-app notifications, Brevo email updates to registered email
+- Audit trail (admin/agent only), in-app notifications, Brevo email updates to registered email (demo/test recipients are filtered and never sent to Brevo)
+- Health endpoint: `GET /api/health` (also `/health`)
 - Real statistics, mobile + desktop design
 
 ## Demo accounts (labelled demo data)
