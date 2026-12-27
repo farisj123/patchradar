@@ -1,0 +1,25 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PatchRadar — Device Patch & Security Compliance</title><link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest"></head>
+<body><header><a class="logo" href="/">📡 PatchRadar</a><nav><a href="#new">Assess device</a><a href="#queue">Compliance queue</a><a href="#audit">Audit</a></nav><span id="who"></span></header>
+<main>
+<section class="hero"><div><p class="tag">Patch &amp; security compliance</p><h1>See the unpatched device before attackers do.</h1><p>AI scores every laptop and server for missing critical updates, stale patch checks, encryption, antivirus and exposure — then queues remediation by risk.</p><div class="stats" id="stats"></div></div><div class="orbit">🛡️<span>Patch · Protect · Prove</span></div></section>
+<section id="auth" class="card"></section>
+<section id="new" class="card"><h2>Assess a device</h2><div class="grid">
+<label>Hostname<input id="hostname" placeholder="e.g. LT-FINANCE-042"></label>
+<label>Device owner<input id="owner_name" placeholder="e.g. Aisha Khan"></label>
+<label>Department<input id="dept" placeholder="e.g. Finance"></label>
+<label>Operating system<select id="os_name"><option>Windows 11</option><option>Windows 10</option><option>Windows 7</option><option>macOS 14</option><option>Ubuntu 24.04</option><option>Windows Server 2022</option><option>Windows Server 2012</option></select></label>
+<label>Days since patch check<input id="days" type="number" min="0" value="7"></label>
+<label>Missing critical updates<input id="crit" type="number" min="0" value="0"></label>
+<label>Missing important updates<input id="imp" type="number" min="0" value="0"></label>
+<label>Disk encryption<select id="encryption"><option value="true">On</option><option value="false">Off</option></select></label>
+<label>Antivirus / EDR<select id="antivirus"><option value="true">On</option><option value="false">Off / missing</option></select></label>
+<label>Firewall<select id="firewall"><option value="true">On</option><option value="false">Off</option></select></label>
+<label>Daily local admin?<select id="admin_user"><option value="false">No</option><option value="true">Yes</option></select></label>
+<label>Internet-facing?<select id="internet"><option value="false">No</option><option value="true">Yes</option></select></label>
+</div>
+<button onclick="preview()">AI assess risk</button> <button class="primary" onclick="createDevice()">Save device</button><div id="rec"></div></section>
+<section id="queue" class="card"><h2>Compliance queue <button onclick="loadAll()">Refresh</button></h2><div id="devices"></div></section>
+<section class="card"><h2>Notifications</h2><div id="notes"></div></section>
+<section id="audit" class="card"><h2>Audit trail</h2><div id="auditList"></div></section>
+</main><footer>© 2026 Faris Ali Javed. All rights reserved. PatchRadar is an original project; demo data is labelled.<br>Demo user: demo@patchradar.app / DemoUser2026! · Demo IT admin: admin@patchradar.app / DemoAdmin2026!</footer>
+<script src="/app.js"></script></body></html>
