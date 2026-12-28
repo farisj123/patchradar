@@ -94,7 +94,7 @@ class H(BaseHTTPRequestHandler):
   if p in("/","/signup","/signin","/forgot"):p="/index.html"
   f=ROOT/"static"/p.lstrip("/")
   if f.is_file() and ROOT in f.resolve().parents:
-   b=f.read_bytes();ct={".html":"text/html",".css":"text/css",".js":"application/javascript",".webmanifest":"application/manifest+json"}.get(f.suffix,"text/plain")
+   b=f.read_bytes();ct={".html":"text/html",".css":"text/css",".js":"application/javascript",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"}.get(f.suffix,"text/plain")
    self.send_response(200);self.send_header("Content-Type",ct);self.send_header("Content-Length",str(len(b)));self.end_headers();self.wfile.write(b);return
   self.sendj({"error":"Not found"},404)
  def do_POST(self):

@@ -1,5 +1,7 @@
 # PatchRadar — Device Patch & Security Compliance
 
+<p><img src="static/logo.svg" alt="PatchRadar logo" width="96" height="96"></p>
+
 © 2026 Faris Ali Javed. All rights reserved.
 
 PatchRadar helps IT teams see unpatched, unprotected devices before attackers do. It scores each device 0–100 for patch and security risk, explains why, and queues remediation by risk.
